@@ -1,0 +1,33 @@
+msgPrefix: "&f[&bStallSystem&f]"
+
+dataStorage:
+  # 存储模式：Yaml【本地】、MySQL【数据库】
+  model: "MySQL"
+  # 数据库的地址 本地就填localhost或者127.0.0.1
+  hostname: localhost
+  # 数据库端口
+  port: 3306
+  # 数据库用户名
+  username: root
+  # 数据库密码
+  password: floret123
+  #数据库名，库需要自己创建，否则连接失败
+  database: "mc"
+  # 数据表名，不懂默认勿动
+  table: "stallsystem"
+  # 最大连接数(默认为处理器数*2)
+  connections: 10
+  # 配置，不懂勿动
+  properties:
+    - "useUnicode=true"
+    - "characterEncoding=utf8"
+    - "useSSL=false"
+
+settings:
+  # 物品引用 判断物品的 stallsystem nbt节点的值
+  # 设置nbt如果不会 建议使用 ShinyItem 下载地址：https://z0pxh802vqg.feishu.cn/docx/IPTJdtSHmoRciqxz9rccR6xJnXe
+  shopItemNBT: "stallsystem"
+  worldBlackList:
+    - "zhucheng"
+  limitLore:
+    - "不可出售"

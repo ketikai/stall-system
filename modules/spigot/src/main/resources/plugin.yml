@@ -1,0 +1,9 @@
+name: stall-system
+version: ${version}
+main: pers.floret.stallsystem.StallSystem
+depend:
+  - ShinyCore
+commands:
+  stall-system:
+    aliases:
+      - 'stall'

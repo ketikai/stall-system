@@ -1,0 +1,69 @@
+
+# 匹配此商店的相关配置内容请看config的 settings下的 shopItemNBT
+example1:
+  # 摊位类型 SELL 出售 BUY 收购
+  type: BUY
+  # 放置条件
+  placeCondition: |-
+    if (!方法.检测权限(sender, 'stallsystem.shop')) {
+      方法.消息(sender, '&f[&bStallSystem&f] &c未拥有摆摊权限，请先购买摆摊权限！');
+      return false;
+    }
+    if (方法.取变量(sender, '%vault_eco_balance%') < 1000) {
+      方法.消息(sender, '&f[&bStallSystem&f] &c金币不足，放置该商店需要消耗 &61000金币！');
+      return false;
+    }
+    方法.扣除金币(sender, 1000);
+    return true;
+  # 摊位信息
+  info:
+    - "&f[{type}&f] &6$&e{vault}&f金币 + &b{points}点券&f/个"
+    - "&a剩余容量: &f{amount}"
+    - "摊主: {owner}"
+    - "{trade_name}"
+  # 信息的高度偏移值
+  infoOffsetY: 0.0
+  # 商品物品的高度偏移值
+  itemOffsetY: 0.0
+  # 税率，此处0.2代表出售 1000 金币最终获得 800 金币
+  rate: 0.2
+  # 模型配置步骤
+  # 1、将模型 json和贴图 png 放在一个文件夹里
+  # 2、然后将模组使用压缩包软件打开，将这个文件夹拖入路径 assets/stallsystem/geo 下
+  # 具体的可以打开模组自带的示例参考
+  # 此处对应的是模组jar包里的 assets/stallsystem/geo/xinchun 这个文件夹下的模组
+  model: "lvbaoxiang"
+
+example2:
+  # 摊位类型 SELL 出售 BUY 收购
+  type: SELL
+  # 放置条件
+  placeCondition: |-
+    if (!方法.检测权限(sender, 'stallsystem.shop')) {
+      方法.消息(sender, '&f[&bStallSystem&f] &c未拥有摆摊权限，请先购买摆摊权限！');
+      return false;
+    }
+    if (方法.取变量(sender, '%vault_eco_balance%') < 1000) {
+      方法.消息(sender, '&f[&bStallSystem&f] &c金币不足，放置该商店需要消耗 &61000金币！');
+      return false;
+    }
+    方法.扣除金币(sender, 1000);
+    return true;
+  # 摊位信息
+  info:
+    - "&f[{type}&f] &6$&e{vault}&f银币 + &b{gold}金币&f/个"
+    - "&a剩余库存: &f{amount}"
+    - "摊主: {owner}"
+    - "{trade_name}"
+  # 信息的高度偏移值
+  infoOffsetY: 0.0
+  # 商品物品的高度偏移值
+  itemOffsetY: 0.0
+  # 税率，此处0.2代表出售 1000 金币最终获得 800 金币
+  rate: 0.2
+  # 模型配置步骤
+  # 1、将模型 json和贴图 png 放在一个文件夹里
+  # 2、然后将模组使用压缩包软件打开，将这个文件夹拖入路径 assets/stallsystem/geo 下
+  # 具体的可以打开模组自带的示例参考
+  # 此处对应的是模组jar包里的 assets/stallsystem/geo/xinchun 这个文件夹下的模组
+  model: "huangbaoxiang"
