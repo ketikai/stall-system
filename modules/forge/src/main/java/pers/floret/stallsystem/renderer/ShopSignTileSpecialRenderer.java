@@ -29,6 +29,10 @@ public class ShopSignTileSpecialRenderer extends TileEntitySpecialRenderer<TileE
     private final ModelSign model = new ModelSign();
 
     public void render(TileEntitySign te, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
+        ITextComponent iTextComponent = te.signText[0];
+        if (iTextComponent == null) {
+            return;
+        }
         Block block = te.getBlockType();
         GlStateManager.pushMatrix();
         float f = 0.6666667F;
@@ -57,8 +61,7 @@ public class ShopSignTileSpecialRenderer extends TileEntitySpecialRenderer<TileE
             GlStateManager.translate(0.0F, -0.3125F, -0.4375F);
             this.model.signStick.showModel = false;
         }
-
-        final String text = te.signText[0].getUnformattedText();
+        final String text = iTextComponent.getUnformattedText();
         float tempAlpha = text.contains(Tags.ID) ? 0.0F : alpha;
 
         if (destroyStage >= 0) {
